@@ -75,6 +75,8 @@ h2::after{content:"";display:block;width:52px;height:3px;background:var(--gold);
 .list{display:flex;flex-direction:column;gap:.75rem;max-width:900px}
 .card.li{display:grid;grid-template-columns:190px 1fr;gap:.3rem 1.6rem;align-items:start;padding:1.15rem 1.5rem}
 .li .side{color:var(--teal);font-size:.88rem;font-weight:500;padding-top:.2rem}
+.li .side .pv{margin:.7rem 0 0;max-width:190px}
+.li .side .pv img,.li .side .pv canvas{max-height:250px;min-height:0}
 .li .side h3{color:var(--ink);font-size:1.15rem}
 .li .body h3{font-size:1.18rem}
 .li .body>.pills:first-child{margin-top:.15rem}
@@ -164,7 +166,9 @@ const C = {
     { title: "Bilan des agréments 2025", type: "Rapport, DRIEAT, Unité départementale du Val-de-Marne", year: "2025", url: "", status: "À venir",
       text: "Bilan annuel des agréments d’immobilier d’entreprise accordés par l’État dans les trois territoires (EPT) du Val-de-Marne. Il analyse le nombre de dossiers et les surfaces agréées par territoire, par type de locaux (bureaux, locaux d’activités, entrepôts) et par type de travaux, et localise les projets sur une carte. J’ai amélioré le script R de traitement des données et je rédige le rapport." },
     { title: "Dossier professionnel, Technicien en géomatique", type: "Titre professionnel, BRGM Clermont-Ferrand", year: "2024", url: "dp-final.pdf",
-      text: "Dossier présentant mes réalisations au BRGM pendant mon alternance : estimation du besoin en eau potable dans le Cantal, le Puy-de-Dôme et la Haute-Loire (QGIS, PostGIS), délimitation de bassins versants avec GRASS et SAGA pour le projet européen ThermEcoWat, carte web des compétences des EPCI, et rédaction de métadonnées dans Cupidon." }
+      text: "Dossier présentant mes réalisations au BRGM pendant mon alternance : estimation du besoin en eau potable dans le Cantal, le Puy-de-Dôme et la Haute-Loire (QGIS, PostGIS), délimitation de bassins versants avec GRASS et SAGA pour le projet européen ThermEcoWat, carte web des compétences des EPCI, et rédaction de métadonnées dans Cupidon." },
+    { title: "Carte interactive des îlots de fraîcheur de Clermont-Ferrand", type: "Rapport de projet, titre Technicien en géomatique (IDGEO)", year: "2024", url: "rapport-ilots-fraicheur.pdf",
+      text: "Rapport du projet écocitoyen réalisé en autonomie : une carte web qui recense les parcs, jardins et îlots de fraîcheur de Clermont-Ferrand avec les services autour (cafés, aires de jeux, toilettes, parkings, vélos, bus et tram). Il détaille la collecte de données libres (IGN, Opendata Clermont, OpenStreetMap), la création des quartiers par géoréférencement, la conception de la base PostgreSQL/PostGIS (MCD, MLD, vues) et la mise en ligne avec Leaflet, PHP et GeoJSON sur Alwaysdata." },
     // { title: "Titre du document", type: "Mémoire", year: "2027", url: "mon-document.pdf", text: "Petit résumé." },
   ],
   maps: [
@@ -237,7 +241,8 @@ const defs = [
       : r.pdf ? h("a", { class: "pv", href: r.pdf, target: "_blank", rel: "noopener", "aria-label": r.title }, pvImg(r)) : null,
     h("h3", { text: r.title }), r.text ? p(r.text) : null, pills(r.stack),
     r.pdf ? btn(r.pdf, "Ouvrir le PDF") : r.url ? btn(r.url, "Ouvrir") : null)],
-  ["documents", "Documents", C.documents, "list", r => row(r.year || "", h("h3", { text: r.title }), r.type ? sub(r.type) : null, opt(r.text), r.url ? btn(r.url, "Consulter") : h("span", { class: "soon", text: r.status || "À venir" }))],
+  ["documents", "Documents", C.documents, "list", r => row([h("div", { text: r.year || "" }),
+      /\.pdf$/i.test(r.url || "") ? h("a", { class: "pv", href: r.url, target: "_blank", rel: "noopener", "aria-label": r.title }, pvImg({ pdf: r.url })) : null],h("h3", { text: r.title }), r.type ? sub(r.type) : null, opt(r.text), r.url ? btn(r.url, "Consulter") : h("span", { class: "soon", text: r.status || "À venir" }))],
   ["formation", "Formation", C.education, "list", r => row(r.when, h("h3", { text: r.title }), sub(r.place), opt(r.text))],
   ["certifications", "Certifications", C.certs, "list", r => row(r.org, h("h3", { text: r.title }), opt(r.text))]
 ];
